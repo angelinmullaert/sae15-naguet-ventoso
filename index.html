@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Dashboard Montpellier v3</title>
+
+    <style>
+
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; display: flex; height: 100vh; background: #f0f2f5; }
+
+        .sidebar { width: 300px; background: #2c3e50; color: white; flex-shrink: 0; box-shadow: 2px 0 5px rgba(0,0,0,0.1); }
+
+        .nav-item { padding: 20px; cursor: pointer; border-bottom: 1px solid #34495e; transition: 0.3s; font-weight: bold; }
+
+        .nav-item:hover, .active { background: #3498db; }
+
+        .main { flex: 1; padding: 30px; overflow-y: auto; }
+
+        .page { max-width: 1000px; margin: auto; }
+
+        .hidden { display: none; }
+
+        .card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e0e0e0; }
+
+        .side { display: flex; gap: 15px; }
+
+        .side img { width: 49%; border-radius: 8px; }
+
+        img { width: 100%; border-radius: 8px; display: block; }
+
+        h2 { color: #2c3e50; border-left: 6px solid #3498db; padding-left: 15px; margin-bottom: 30px; }
+
+        .txt-vlo { color: #27ae60; font-weight: bold; }
+
+        .txt-vlt { color: #2980b9; font-weight: bold; }
+
+        select { padding: 12px; width: 100%; border-radius: 8px; border: 1px solid #ddd; font-size: 16px; margin-bottom: 20px; }
+
+        hr { border: 0; border-top: 2px dashed #ccc; margin: 50px 0; }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div style="padding: 20px; font-size: 1.5em; font-weight: bold; background: #1a252f; text-align: center;">Montpellier Parkings</div>
+
+    <div class="nav-item active" onclick="show(1, this)">1. Consultation</div>
+
+    <div class="nav-item" onclick="show(2, this)">2. Corrélations</div>
+
+    <div class="nav-item" onclick="show(3, this)">3. Top Parkings Vélos</div>
+
+</div>
+
+
+
+<div class="main">
+
+    <div id="p1" class="page">
+
+        <h2>Graphiques Individuels</h2>
+
+        <select onchange="document.getElementById('oneImg').src='graphiques_repares/'+this.value+'.png'">
+
+            <option value="parking_voiture_antigone">Antigone (Parking voiture)</option><option value="parking_voiture_comedie">Comedie (Parking voiture)</option><option value="parking_voiture_corum">Corum (Parking voiture)</option><option value="parking_voiture_europa">Europa (Parking voiture)</option><option value="parking_voiture_foch">Foch (Parking voiture)</option><option value="parking_voiture_gambetta">Gambetta (Parking voiture)</option><option value="parking_voiture_gare">Gare (Parking voiture)</option><option value="parking_voiture_triangle">Triangle (Parking voiture)</option><option value="parking_voiture_pitot">Pitot (Parking voiture)</option><option value="parking_voiture_circe">Circe (Parking voiture)</option><option value="parking_voiture_garcia_lorca">Garcia Lorca (Parking voiture)</option><option value="parking_voiture_mosson">Mosson (Parking voiture)</option><option value="parking_voiture_sabines">Sabines (Parking voiture)</option><option value="parking_voiture_sablassou">Sablassou (Parking voiture)</option><option value="parking_voiture_saint_jean_le_sec">Saint Jean Le Sec (Parking voiture)</option><option value="parking_voiture_euromedecine">Euromedecine (Parking voiture)</option><option value="parking_voiture_occitanie">Occitanie (Parking voiture)</option><option value="parking_voiture_vicarello">Vicarello (Parking voiture)</option><option value="parking_voiture_gaumont_est">Gaumont EST (Parking voiture)</option><option value="parking_voiture_gaumont_ouest">Gaumont OUEST (Parking voiture)</option><option value="parking_voiture_charles_de_gaulle">Charles de Gaulle (Parking voiture)</option><option value="parking_voiture_polygone">Polygone (Parking voiture)</option><option value="parking_voiture_arc_de_triomphe">Arc de Triomphe (Parking voiture)</option><option value="parking_voiture_gaumont_circe">Gaumont-Circe (Parking voiture)</option><option value="parking_velo_rue_jules_ferry___gare_saint_roch">Rue Jules Ferry - Gare Saint-Roch (Parking vélo)</option><option value="parking_velo_comedie">Comédie (Parking vélo)</option><option value="parking_velo_hotel_de_ville">Hôtel de Ville (Parking vélo)</option><option value="parking_velo_corum">Corum (Parking vélo)</option><option value="parking_velo_place_albert_1er___st_charles">Place Albert 1er - St Charles (Parking vélo)</option><option value="parking_velo_foch">Foch (Parking vélo)</option><option value="parking_velo_halles_castellane">Halles Castellane (Parking vélo)</option><option value="parking_velo_observatoire">Observatoire (Parking vélo)</option><option value="parking_velo_rondelet">Rondelet (Parking vélo)</option><option value="parking_velo_plan_cabanes">Plan Cabanes (Parking vélo)</option><option value="parking_velo_boutonnet">Boutonnet (Parking vélo)</option><option value="parking_velo_emile_combes">Emile Combes (Parking vélo)</option><option value="parking_velo_beaux_arts">Beaux-Arts (Parking vélo)</option><option value="parking_velo_les_aubes">Les Aubes (Parking vélo)</option><option value="parking_velo_antigone_centre">Antigone centre (Parking vélo)</option><option value="parking_velo_mediatheque_emile_zola">Médiathèque Emile Zola (Parking vélo)</option><option value="parking_velo_nombre_d_or">Nombre d Or (Parking vélo)</option><option value="parking_velo_louis_blanc">Louis Blanc (Parking vélo)</option><option value="parking_velo_gambetta">Gambetta (Parking vélo)</option><option value="parking_velo_port_marianne">Port Marianne (Parking vélo)</option><option value="parking_velo_les_arceaux">Les Arceaux (Parking vélo)</option><option value="parking_velo_cite_mion">Cité Mion (Parking vélo)</option><option value="parking_velo_nouveau_saint_roch">Nouveau Saint-Roch (Parking vélo)</option><option value="parking_velo_renouvier">Renouvier (Parking vélo)</option><option value="parking_velo_odysseum">Odysseum (Parking vélo)</option><option value="parking_velo_saint_denis">Saint-Denis (Parking vélo)</option><option value="parking_velo_richter">Richter (Parking vélo)</option><option value="parking_velo_charles_flahault">Charles Flahault (Parking vélo)</option><option value="parking_velo_voltaire">Voltaire (Parking vélo)</option><option value="parking_velo_pres_d_arenes">Prés d Arènes (Parking vélo)</option><option value="parking_velo_garcia_lorca">Garcia Lorca (Parking vélo)</option><option value="parking_velo_vert_bois">Vert Bois (Parking vélo)</option><option value="parking_velo_malbosc">Malbosc (Parking vélo)</option><option value="parking_velo_occitanie">Occitanie (Parking vélo)</option><option value="parking_velo_facdessciences">FacdesSciences (Parking vélo)</option><option value="parking_velo_fac_de_lettres">Fac de Lettres (Parking vélo)</option><option value="parking_velo_aiguelongue">Aiguelongue (Parking vélo)</option><option value="parking_velo_jeu_de_mail_des_abbes">Jeu de Mail des Abbés (Parking vélo)</option><option value="parking_velo_euromedecine">Euromédecine (Parking vélo)</option><option value="parking_velo_marie_caizergues">Marie Caizergues (Parking vélo)</option><option value="parking_velo_sabines">Sabines (Parking vélo)</option><option value="parking_velo_celleneuve">Celleneuve (Parking vélo)</option><option value="parking_velo_jardin_de_la_lironde">Jardin de la Lironde (Parking vélo)</option><option value="parking_velo_pere_soulas">Père Soulas (Parking vélo)</option><option value="parking_velo_place_viala">Place Viala (Parking vélo)</option><option value="parking_velo_hotel_du_departement">Hôtel du Département (Parking vélo)</option><option value="parking_velo_tonnelles">Tonnelles (Parking vélo)</option><option value="parking_velo_parvis_jules_ferry___gare_saint_roch">Parvis Jules Ferry - Gare Saint-Roch (Parking vélo)</option><option value="parking_velo_pont_de_lattes___gare_saint_roch">Pont de Lattes - Gare Saint-Roch (Parking vélo)</option><option value="parking_velo_deux_ponts___gare_saint_roch">Deux Ponts - Gare Saint-Roch (Parking vélo)</option><option value="parking_velo_providence___ovalie">Providence - Ovalie (Parking vélo)</option><option value="parking_velo_perols_etang_de_l_or">Pérols Etang de l Or (Parking vélo)</option><option value="parking_velo_albert_1er___cathedrale">Albert 1er - Cathédrale (Parking vélo)</option><option value="parking_velo_saint_guilhem___courreau">Saint-Guilhem - Courreau (Parking vélo)</option><option value="parking_velo_sud_de_france">Sud De France (Parking vélo)</option><option value="parking_velo_comedie_baudin">Comedie Baudin (Parking vélo)</option><option value="parking_velo_jean_de_beins">Jean de Beins (Parking vélo)</option>
+
+        </select>
+
+        <div class="card"><img id="oneImg" src="graphiques_repares/parking_voiture_antigone.png"></div>
+
+    </div>
+
+
+
+    <div id="p2" class="page hidden">
+
+        <h2>Top 5 Corrélations</h2>
+
+        <div class='card'><h3>Gaumont EST (Parking voiture) & Gaumont-Circe (Parking voiture) (r: 1.0)</h3><div class='side'><img src='graphiques_repares/parking_voiture_gaumont_est.png'><img src='graphiques_repares/parking_voiture_gaumont_circe.png'></div></div><div class='card'><h3>Garcia Lorca (Parking voiture) & Occitanie (Parking voiture) (r: 0.9554)</h3><div class='side'><img src='graphiques_repares/parking_voiture_garcia_lorca.png'><img src='graphiques_repares/parking_voiture_occitanie.png'></div></div><div class='card'><h3>Europa (Parking voiture) & Garcia Lorca (Parking voiture) (r: 0.9523)</h3><div class='side'><img src='graphiques_repares/parking_voiture_europa.png'><img src='graphiques_repares/parking_voiture_garcia_lorca.png'></div></div><div class='card'><h3>Europa (Parking voiture) & Occitanie (Parking voiture) (r: 0.9475)</h3><div class='side'><img src='graphiques_repares/parking_voiture_europa.png'><img src='graphiques_repares/parking_voiture_occitanie.png'></div></div><div class='card'><h3>Saint Jean Le Sec (Parking voiture) & Occitanie (Parking voiture) (r: 0.9325)</h3><div class='side'><img src='graphiques_repares/parking_voiture_saint_jean_le_sec.png'><img src='graphiques_repares/parking_voiture_occitanie.png'></div></div>
+
+        <hr>
+
+        <div class='card'><h3>Les Arceaux (Parking vélo) & Jeu de Mail des Abbés (Parking vélo) (r: -0.8652)</h3><div class='side'><img src='graphiques_repares/parking_velo_les_arceaux.png'><img src='graphiques_repares/parking_velo_jeu_de_mail_des_abbes.png'></div></div><div class='card'><h3>Hôtel du Département (Parking vélo) & Jean de Beins (Parking vélo) (r: -0.8475)</h3><div class='side'><img src='graphiques_repares/parking_velo_hotel_du_departement.png'><img src='graphiques_repares/parking_velo_jean_de_beins.png'></div></div><div class='card'><h3>Plan Cabanes (Parking vélo) & Jeu de Mail des Abbés (Parking vélo) (r: -0.844)</h3><div class='side'><img src='graphiques_repares/parking_velo_plan_cabanes.png'><img src='graphiques_repares/parking_velo_jeu_de_mail_des_abbes.png'></div></div><div class='card'><h3>Place Albert 1er - St Charles (Parking vélo) & Les Aubes (Parking vélo) (r: -0.836)</h3><div class='side'><img src='graphiques_repares/parking_velo_place_albert_1er___st_charles.png'><img src='graphiques_repares/parking_velo_les_aubes.png'></div></div><div class='card'><h3>Les Arceaux (Parking vélo) & FacdesSciences (Parking vélo) (r: -0.8327)</h3><div class='side'><img src='graphiques_repares/parking_velo_les_arceaux.png'><img src='graphiques_repares/parking_velo_facdessciences.png'></div></div>
+
+    </div>
+
+
+
+    <div id="p3" class="page hidden">
+
+        <h2>🚲 Top 5 des Parkings Vélos les plus saturés</h2>
+
+        <div class='card'><h3>🚲 Jardin de la Lironde - <span class='txt-vlo'>Occupation Moyenne: 77.8%</span></h3><img src='graphiques_repares/parking_velo_jardin_de_la_lironde.png'></div><div class='card'><h3>🚲 Port Marianne - <span class='txt-vlo'>Occupation Moyenne: 76.63%</span></h3><img src='graphiques_repares/parking_velo_port_marianne.png'></div><div class='card'><h3>🚲 Sud De France - <span class='txt-vlo'>Occupation Moyenne: 74.69%</span></h3><img src='graphiques_repares/parking_velo_sud_de_france.png'></div><div class='card'><h3>🚲 Prés d Arènes - <span class='txt-vlo'>Occupation Moyenne: 69.1%</span></h3><img src='graphiques_repares/parking_velo_pres_d_arenes.png'></div><div class='card'><h3>🚲 Fac de Lettres - <span class='txt-vlo'>Occupation Moyenne: 67.7%</span></h3><img src='graphiques_repares/parking_velo_fac_de_lettres.png'></div>
+
+
+
+        <hr>
+
+
+
+        <h2>🚗 Top 5 des Parkings Voitures les plus saturés</h2>
+
+        <div class='card'><h3>🚗 Gaumont OUEST - <span class='txt-vlt'>Occupation Moyenne: 98.0%</span></h3><img src='graphiques_repares/parking_voiture_gaumont_ouest.png'></div><div class='card'><h3>🚗 Arc de Triomphe - <span class='txt-vlt'>Occupation Moyenne: 75.11%</span></h3><img src='graphiques_repares/parking_voiture_arc_de_triomphe.png'></div><div class='card'><h3>🚗 Gaumont-Circe - <span class='txt-vlt'>Occupation Moyenne: 60.2%</span></h3><img src='graphiques_repares/parking_voiture_gaumont_circe.png'></div><div class='card'><h3>🚗 Gambetta - <span class='txt-vlt'>Occupation Moyenne: 58.77%</span></h3><img src='graphiques_repares/parking_voiture_gambetta.png'></div><div class='card'><h3>🚗 Sabines - <span class='txt-vlt'>Occupation Moyenne: 54.14%</span></h3><img src='graphiques_repares/parking_voiture_sabines.png'></div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+    function show(n, el) {
+
+        document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+
+        document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+
+        document.getElementById('p' + n).classList.remove('hidden');
+
+        el.classList.add('active');
+
+    }
+
+</script>
+
+</body>
+
+</html>
